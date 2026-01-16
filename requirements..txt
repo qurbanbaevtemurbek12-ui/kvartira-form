@@ -1,0 +1,100 @@
+<!DOCTYPE html>
+<html>
+<head>
+<meta charset="UTF-8">
+<title>Ijara so‘rovnoma</title>
+</head>
+<body>
+
+<h2>Student Ijara So‘rovnomasi</h2>
+
+<input id="fish" placeholder="F.I.SH"><br><br>
+<input id="telefon" placeholder="Telefon"><br><br>
+<input id="passport" placeholder="Passport / ID"><br><br>
+
+<select id="yonalish">
+<option>Yurisprudensiya 3-kurs</option>
+<option>Yurisprudensiya 1-kurs 101-gr</option>
+<option>Yurisprudensiya 1-kurs 102-gr</option>
+<option>Milliy ideya 1-kurs</option>
+<option>Siyasatsinos 1-kurs</option>
+</select><br><br>
+
+<select id="ijara" onchange="toggleIjara()">
+<option value="">Ijara turi</option>
+<option>Kvartira</option>
+<option>Yotoqxona</option>
+<option>Qarindoshinikida</option>
+</select><br><br>
+
+<input id="manzil" placeholder="Manzil"><br><br>
+
+<div id="kvartira" style="display:none">
+<input id="kv_odam" placeholder="Kvartirada odam soni"><br>
+<input id="uy_egasi" placeholder="Uy egasi FISH"><br>
+<input id="uy_egasi_tel" placeholder="Uy egasi telefon"><br>
+<input id="isitish_sana" placeholder="Isitish tozalangan sana YYYY-MM-DD"><br>
+
+<select id="isitish_turi">
+<option>Ariston</option>
+<option>Qolbola</option>
+<option>Boshqa</option>
+</select><br><br>
+</div>
+
+<div id="yotoqxona" style="display:none">
+<input id="xona" placeholder="Xona raqami"><br><br>
+</div>
+
+<input id="lat" placeholder="Latitude"><br>
+<input id="lon" placeholder="Longitude"><br><br>
+
+<button onclick="submitForm()">TASDIQLAYMAN</button>
+
+<script>
+function toggleIjara() {
+    let v = document.getElementById("ijara").value;
+    document.getElementById("kvartira").style.display = (v==="Kvartira")?"block":"none";
+    document.getElementById("yotoqxona").style.display = (v==="Yotoqxona")?"block":"none";
+}
+
+function submitForm(){
+    let data = {
+        fish: fish.value,
+        telefon: telefon.value,
+        passport_id: passport.value,
+        yonalish: yonalish.value,
+        ijara_turi: ijara.value,
+        manzil: manzil.value,
+        kv_odam: kv_odam?.value,
+        uy_egasi: uy_egasi?.value,
+        uy_egasi_tel: uy_egasi_tel?.value,
+        isitish_sana: isitish_sana?.value,
+        isitish_turi: isitish_turi?.value,
+        xona: xona?.value,
+        lat: lat.value,
+        lon: lon.value
+    };
+
+    fetch("/submit", {
+        method:"POST",
+        headers:{"Content-Type":"application/json"},
+        body:JSON.stringify(data)
+    })
+    .then(r=>r.json())
+    .then(res=>{
+        if(res.status==="ok"){
+            if(confirm("Hammasi to‘g‘rimi?")){
+                alert("Rahmat!");
+            } else {
+                alert("Kurbanbaev Timurbek\n📞 906545754");
+            }
+        } else {
+            alert(res.message);
+        }
+    });
+}
+</script>
+
+</body>
+</html>
